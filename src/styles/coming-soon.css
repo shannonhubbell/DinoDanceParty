@@ -1,0 +1,12 @@
+#coming-soon {
+    position: absolute;
+    left: 50%;
+    top: 50%; 
+    transform: translate(-50%, -50%);
+    text-align: center;
+    h1 {
+        font-family: var(--logo-font);
+        font-size: 5rem;
+        margin-bottom: 1rem;
+    }
+}
