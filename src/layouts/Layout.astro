@@ -1,4 +1,5 @@
 ---
+// src/layouts/Layout.astro
 import "@/styles/main.css";
 import { formatTitle } from "@/utils/title";
 
@@ -40,7 +41,7 @@ const pageTitle = formatTitle(title);
 
 		<meta name="author" content="Shannon Hubbell" />
 		<meta name="generator" content={Astro.generator} />
-		<!-- 
+		<!--
 		<link rel="alternate" type="application/rss+xml" title="RSS feed of posts on Website Name." href="/posts/feed.xml">
 		<link rel="alternate" type="application/feed+json" title="JSON feed of posts on Website Name." href="/posts/feed.json">
 
