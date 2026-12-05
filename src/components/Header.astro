@@ -1,0 +1,11 @@
+---
+import styles from "@/styles/Header.module.css";
+const { name, slogan } = Astro.props;
+---
+
+<header class:list={["wrapper dragon-scales", styles.header]}>
+    <div class="logo">
+        <h1 class="logo-text">{name}</h1>
+    </div>
+    <nav></nav>
+</header>

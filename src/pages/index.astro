@@ -1,13 +1,20 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import "@/styles/coming-soon.css";
+import Layout from "@layouts/Layout.astro";
+import "@/styles/home.css";
 const title = "Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
+const classes = ["page", "home"]
 ---
 
-<Layout title={title}>
-	<div id="coming-soon">
-		<h1>{title}</h1>
+<Layout title={title} description={description} classes={classes}>
+	
+	<section id="recent-posts">
+
+	</section>
+
+	<section id="home-hero">
+		<h1>Dinosaur Dance Party</h1>
 		<h2>{description}</h2>
-	</div>
+	</section>
+
 </Layout>

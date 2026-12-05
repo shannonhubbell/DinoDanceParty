@@ -1,38 +1,46 @@
 ---
-import '@/styles/main.css';
-import { formatTitle } from '@/utils/title';
+import "@/styles/main.css";
+import { formatTitle } from "@/utils/title";
 
-const { title, description } = Astro.props;
+import Header from "@components/Header.astro";
+
+interface Props {
+	title: string;
+	description: string;
+	classes: Object;
+}
+
+const { title, description, classes } = Astro.props;
 const pageTitle = formatTitle(title);
-
 ---
+
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width">
-		<meta name="text-scale" content="scale">
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="text-scale" content="scale" />
 		<title>{pageTitle}</title>
-		<meta property="og:title" content={pageTitle}>
-		<meta name="description" content={description}>
-		<meta property="og:description" content={description}>
+		<meta property="og:title" content={pageTitle} />
+		<meta name="description" content={description} />
+		<meta property="og:description" content={description} />
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-		<meta property="og:image" content="/embed-image.webp">
-		<meta property="og:image:alt" content="A picture of something.">
-		<meta property="og:image:type" content="image/webp">
-		<meta property="og:image:width" content="1200">
-		<meta property="og:image:height" content="630">
+		<meta property="og:image" content="/embed-image.webp" />
+		<meta property="og:image:alt" content="A picture of something." />
+		<meta property="og:image:type" content="image/webp" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 
-		<link rel="canonical" href={Astro.site}>
-		<meta property="og:url" content="https://example.com/page">
+		<link rel="canonical" href={Astro.site} />
+		<meta property="og:url" content="https://example.com/page" />
 
-		<meta property="og:site_name" content="Website Name">
+		<meta property="og:site_name" content="Website Name" />
 
-		<meta name="author" content="Shannon Hubbell">
+		<meta name="author" content="Shannon Hubbell" />
 		<meta name="generator" content={Astro.generator} />
-<!-- 
+		<!-- 
 		<link rel="alternate" type="application/rss+xml" title="RSS feed of posts on Website Name." href="/posts/feed.xml">
 		<link rel="alternate" type="application/feed+json" title="JSON feed of posts on Website Name." href="/posts/feed.json">
 
@@ -40,9 +48,14 @@ const pageTitle = formatTitle(title);
 		<link rel="manifest" href="/app.webmanifest"> -->
 	</head>
 
-	<body>
-		<header><nav></nav></header>
-		<main id="main"><slot /></main>
+	<body class:list={classes}>
+		<Header
+			name="Dinosaur Dance Party"
+			slogan="An adventure several months in the making."
+		/>
+		<main id="main" class="wrapper">
+			<slot />
+		</main>
 		<footer id="footer"></footer>
 	</body>
 </html>
