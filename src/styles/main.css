@@ -9,11 +9,11 @@
     --headline-font: "Work Sans", sans-serif;
     --copy-font: "Work Sans", sans-serif;
 
-    --background-color: rgba(158, 132, 126, 1);
-    --copy-color: rgba(11, 36, 14, 1);
+    --background-color: rgb(54, 36, 31);
+    --copy-color: rgb(231, 255, 234);
 }
 
-html,
+
 body {
     font-size: 16px;
     font-family: var(--copy-font);
@@ -21,7 +21,28 @@ body {
     background-color: var(--background-color);
     color: var(--copy-color);
     font-size: 16px;
+    padding-inline: 3rem;
 }
+
+.wrapper {
+    max-width: 70rem;
+    display: flex;
+    margin-inline: auto;
+    justify-content: space-between;
+}
+
+.logo-text {
+    font-family: var(--logo-font);
+}
+
+.wiggly-outline {
+  border: 12px solid transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 10 Q 7.5 0, 15 10 T 30 10 T 45 10 T 60 10 M0 50 Q 7.5 40, 15 50 T 30 50 T 45 50 T 60 50 M10 0 Q 0 7.5, 10 15 T 10 30 T 10 45 T 10 60 M50 0 Q 40 7.5, 50 15 T 50 30 T 50 45 T 50 60' fill='none' stroke='%23111827' stroke-width='3'/%3E%3C/svg%3E");
+  border-image-slice: 20;
+  border-image-repeat: round;
+  padding: 1.5rem;
+}
+
 
 h1,
 h2,
