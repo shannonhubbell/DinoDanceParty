@@ -4,7 +4,19 @@
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    width: 50%;
+    width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: 2rem;
+    border-radius: .5rem;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    .inner {
+        max-width: 30%;
+        padding: 2rem;
+        background: rgba(0, 0, 0, .75);
+    }
+    h1 {
+        font-size: 4rem;
+        color: #FFF;
+    }
 }

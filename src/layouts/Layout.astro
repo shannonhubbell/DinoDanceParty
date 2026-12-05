@@ -4,6 +4,7 @@ import "@/styles/main.css";
 import { formatTitle } from "@/utils/title";
 
 import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
 
 interface Props {
 	title: string;
@@ -57,6 +58,6 @@ const pageTitle = formatTitle(title);
 		<main id="main" class="wrapper">
 			<slot />
 		</main>
-		<footer id="footer"></footer>
+		<Footer />
 	</body>
 </html>
