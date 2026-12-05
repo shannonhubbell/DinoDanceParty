@@ -4,6 +4,7 @@ import "@/styles/main.css";
 import { formatTitle } from "@/utils/title";
 
 import Header from "@components/Header.astro";
+import Sidebar from "@/components/Sidebar.astro";
 import Footer from "@components/Footer.astro";
 
 interface Props {
@@ -50,14 +51,17 @@ const pageTitle = formatTitle(title);
 		<link rel="manifest" href="/app.webmanifest"> -->
 	</head>
 
-	<body class:list={classes}>
+	<body class:list={["main-layout", classes]}>
 		<Header
 			name="Dinosaur Dance Party"
 			slogan="An adventure several months in the making."
 		/>
-		<main id="main" class="wrapper">
-			<slot />
-		</main>
+		<div class="wrapper content">
+			<main id="main">
+				<slot />
+			</main>
+			<Sidebar />
+		</div>
 		<Footer />
 	</body>
 </html>

@@ -1,0 +1,27 @@
+/* src/styles/Sidebar.module.css */
+
+.page-sidebar {
+    flex: 1; 
+}
+
+.sidebar-logo {
+    font-family: var(--logo-font);
+    color: rgba(255, 255, 255, 1);
+    text-decoration: none;
+    font-size: 3rem;
+    display: block;
+    background-image: url(../assets/leaping-laelaps.webp);
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 1rem;
+    text-align: right;
+    border: 1px solid #FFF;
+}
+
+.sidebar-logo span {
+    display: inline-block;
+    background-color: rgba(0, 0, 0, .8);
+    line-height: 120%;
+    padding: 1rem;
+    border: 1px solid #FFF;
+}

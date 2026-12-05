@@ -1,16 +1,25 @@
-.header {
+/* src/styles/Header.module.css */
+
+.pageHeader {
     padding: 1rem 0;
     a {
         font-size: 2.4rem;
-        color:#FFF;
+        color:rgba(255, 255, 255, .5);
         text-decoration: none;
-        display: inline-block;
-        opacity: .5;
-        transform: scale(1);
+        display: block;
         transition: all 1s;
+        span {
+            color:rgba(255, 255, 255, 1);
+            opacity: 0;
+            transition: all .5s;
+        }
         &:hover {
             opacity: 1;
-            transform: scale(1.02);
+            span {
+                position: relative;
+                opacity: 1;
+                transform: scale(1.02);
+            }
         }
     }
 }
