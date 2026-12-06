@@ -9,17 +9,22 @@ ul.recent-posts {
     li {
         a {
             border: 1px solid #FFF;
+            border-radius: var(--border-radius);
+            overflow: hidden;
             display: block;
             color: #FFF;
             text-decoration: none;
             transition: 1s;
             will-change: transform;
             backface-visibility: hidden;
-
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
             article {
                 margin: 5rem 0 0 0;
                 background-color: rgba(0, 0, 0, .75);
                 padding: 1rem;
+                width: 100%;
                 h2 {
                     font-size: 1.5rem;
                     margin:0 ;
