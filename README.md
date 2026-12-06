@@ -53,3 +53,5 @@ categories, tags, and a thumbnail image. Reference thumbnail files relative to
 the MDX file; images in `src/assets/` are processed by Astro.
 
 See `src/content/blog/a-dinosaur-dance-party.mdx` for a complete example.
+Wrap rendered post body content in an element with the `post-content` class to
+apply the shared typography and rich-content styles.
