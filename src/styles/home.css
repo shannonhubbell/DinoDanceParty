@@ -18,7 +18,7 @@ ul.recent-posts {
 
             article {
                 margin: 5rem 0 0 0;
-                background-color: rgba(0, 0, 0, .5);
+                background-color: rgba(0, 0, 0, .75);
                 padding: 1rem;
                 h2 {
                     font-size: 1.5rem;
@@ -28,6 +28,7 @@ ul.recent-posts {
                 p {
                     font-size: 1rem;
                     margin: 0;
+                    opacity: .8;
                 }
             }
 
@@ -39,9 +40,24 @@ ul.recent-posts {
 
         &:first-child {
             grid-column: 1 / -1;
-
+            a {
+                aspect-ratio: 16 / 9;
+            }
+            article {
+                margin: 0;
+                position: absolute;
+                bottom: 0;
+            }
             h2 {
                 font-size: 2rem;
+            }
+        }
+
+        &:last-child {
+            a {
+                border-color: var(--highlight-color);
+                height: 100%;
+                padding: 1rem;
             }
         }
     }

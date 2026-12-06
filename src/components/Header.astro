@@ -6,7 +6,9 @@ const { name, slogan } = Astro.props;
 
 <header class:list={["wrapper", styles.pageHeader]}>
     <div class="logo">
-        <a class="logo-text" href="/">DDP<span> : Dinosaur Dance Party</span></a>
+        <a class={styles.logoText} href="/">DDP<span> : Dinosaur Dance Party</span></a>
     </div>
-    <nav></nav>
+    <div class={styles.slogan}>
+        (An adventure several months in the making.) - <span>🦖</span>
+    </div>
 </header>

@@ -9,8 +9,9 @@
     --headline-font: "Source Serif 4", serif;
     --copy-font: "Lexend", sans-serif;
 
-    --background-color: rgb(54, 36, 31);
-    --copy-color: rgb(231, 255, 234);
+    --background-color: #000;
+    --copy-color: rgb(255, 255, 255);
+    --highlight-color: rgba(74, 222, 128, 1);
 }
 
 
@@ -32,12 +33,6 @@ body {
     justify-content: space-between;
 }
 
-.logo-text {
-    font-family: var(--logo-font);
-    text-shadow: 0px 2px 3px rgb(15, 15, 15);
-
-}
-
 h1,
 h2,
 h3,
@@ -46,6 +41,10 @@ h5,
 h6 {
     font-family: var(--headline-font);
     font-weight: 500;
+}
+
+a {
+    color: var(--highlight-color);
 }
 
 .wrapper.content {

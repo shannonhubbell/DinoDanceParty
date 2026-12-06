@@ -25,3 +25,19 @@
     padding: 1rem;
     border: 1px solid #FFF;
 }
+
+.byline {
+    font-style: normal;
+    address {
+        font-style: normal;
+        padding: .5rem;
+        text-transform: uppercase;
+ 
+    }
+}
+
+.more {
+    background-color: #222;
+    width: 100%;
+    aspect-ratio: 1;
+}
