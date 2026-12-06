@@ -1,0 +1,60 @@
+body.post {
+    main {
+        .banner {
+            border: 1px solid var(--highlight-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            img {
+                min-width: 100%;
+                min-height: 100%;
+                position: relative;
+            }
+        }
+
+        header {
+            background: #222;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+
+            h1 {
+                color: var(--highlight-color);
+            }
+
+            p {
+                padding: .5rem 0 0 0;
+                font-size: .9rem;
+            }
+
+            ul.tags {
+                list-style: none;
+                display: flex;
+                gap: .25rem;
+                margin: .5rem 0;
+
+                li {
+                    a {
+                        font-size: .8rem;
+                        background: var(--highlight-color);
+                        color: #000;
+                        line-height: 100%;
+                        padding: 2px 4px;
+                        border-radius: 4px;
+                        text-decoration: none;
+                        opacity: .4;
+                        &:hover {
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

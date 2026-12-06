@@ -1,0 +1,22 @@
+---
+// src/pages/posts/index.astro
+import { getCollection, render } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import "@/styles/home.css";
+const title = "Posts | Dinosaur Dance Party";
+const description = "An adventure several months in the making.";
+const classes = ["page", "posts"];
+
+export async function getStaticPaths() {
+    const news = await getCollection("blog");
+    return news.map((post) => ({
+        params: { slug: post.id },
+        props: { post },
+    }));
+}
+
+---
+
+<Layout title={title} description={description} classes={classes}>
+	
+</Layout>

@@ -1,70 +1,38 @@
 ---
 // src/pages/index.astro
+import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import "@/styles/home.css";
 const title = "Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
 const classes = ["page", "home"];
+
+const recentPosts = (await getCollection("blog"))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
 ---
 
 <Layout title={title} description={description} classes={classes}>
 	<ul class="recent-posts">
-		<li>
-			<a
-				href="/"
-				style="background-image: url(https://placekittens.com/g/800/400)"
-			>
-				<article class="classes">
-					<h2>This is a headline.</h2>
-					<p>
-						Hac scelerisque facilisi primis. Sociosqu sollicitudin
-						venenatis quam. Ac quisque vulputate porttitor
-					</p>
-				</article>
-			</a>
-		</li>
-		<li>
-			<a
-				href="/"
-				style="background-image: url(https://placekittens.com/g/800/400)"
-			>
-				<article class="classes">
-					<h2>This is a headline.</h2>
-					<p>
-						Hac scelerisque facilisi primis. Sociosqu sollicitudin
-						venenatis quam. Ac quisque vulputate porttitor
-					</p>
-				</article>
-			</a>
-		</li>
-		<li>
-			<a
-				href="/"
-				style="background-image: url(https://placekittens.com/g/800/400)"
-			>
-				<article class="classes">
-					<h2>This is a headline.</h2>
-					<p>
-						Hac scelerisque facilisi primis. Sociosqu sollicitudin
-						venenatis quam. Ac quisque vulputate porttitor
-					</p>
-				</article>
-			</a>
-		</li>
-		<li>
-			<a
-				href="/"
-				style="background-image: url(https://placekittens.com/g/800/400)"
-			>
-				<article class="classes">
-					<h2>This is a headline.</h2>
-					<p>
-						Hac scelerisque facilisi primis. Sociosqu sollicitudin
-						venenatis quam. Ac quisque vulputate porttitor
-					</p>
-				</article>
-			</a>
-		</li>
+		{recentPosts.map((post) => (
+			<li>
+				<a
+					href={`/posts/${post.id}`}
+					class:list={post.data.tags}
+					style={{
+						backgroundImage: `url(${post.data.thumbnail?.src})`,
+					}}
+				>
+					<article class="classes">
+						<h2>{post.data.title}</h2>
+						<p>
+							{post.data.description}
+						</p>
+					</article>
+				</a>
+			</li>
+		))}
+
 		<li class="read-more">
 			<a href="/posts">Read more...</a>
 		</li>
