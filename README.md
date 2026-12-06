@@ -44,3 +44,12 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Blog posts
+
+Blog entries are MDX files in `src/content/blog/` and are validated by the `blog`
+content collection. Each post has a title, description, publication date,
+categories, tags, and a thumbnail image. Reference thumbnail files relative to
+the MDX file; images in `src/assets/` are processed by Astro.
+
+See `src/content/blog/a-dinosaur-dance-party.mdx` for a complete example.
