@@ -12,6 +12,8 @@
     --background-color: #000;
     --copy-color: rgb(255, 255, 255);
     --highlight-color: rgba(74, 222, 128, 1);
+
+    --border-radius: 8px;
 }
 
 
@@ -24,6 +26,7 @@ body {
     font-size: 16px;
     padding-inline: 3rem;
     font-optical-sizing: auto;
+    text-wrap: pretty;
 }
 
 .wrapper {
