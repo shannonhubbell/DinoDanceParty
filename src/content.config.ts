@@ -7,7 +7,7 @@ const blog = defineCollection({
     schema: ({ image }) => z.object({
         title: z.string(),
         description: z.string(),
-        pubDate: z.coerce.date(),
+        pubDate: z.iso.datetime({ offset: true }).transform((value) => new Date(value)),
         tags: z.array(z.string()).default([]),
         thumbnail: image(),
     }),
