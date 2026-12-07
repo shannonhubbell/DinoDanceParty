@@ -1,0 +1,19 @@
+---
+layout: "@/layouts/Layout.astro"
+hero: "@/assets/img/shannon.png"
+title: Shannon Hubbell
+classes:
+ - shannon
+ - page
+---
+
+import { Picture } from "astro:assets";
+import Shannon from "@/assets/img/shannon.png";
+
+<article class="post-content">
+
+<Picture src={Shannon} width={1920} height={1080} class:list={["shannon banner"]} alt="A very handsome man, and a human next to an inflatable Santa T. rex" formats={["avif", "webp"]} />
+<h1>Shannon Hubbell</h1>
+
+
+</article>

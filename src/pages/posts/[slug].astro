@@ -4,6 +4,7 @@ import "@/styles/posts.css";
 import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 const title = "Posts | Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
 const classes = ["page", "posts", "post"];
@@ -20,9 +21,17 @@ export async function getStaticPaths() {
 }
 ---
 
-<Layout title={post.data.title} description={post.data.description} classes={classes}>
+<Layout
+	title={post.data.title}
+	description={post.data.description}
+	classes={classes}
+>
 	<div class="banner">
-		<Image src={post.data.thumbnail} alt={post.data.title} />
+		<Picture
+			src={post.data.thumbnail}
+			alt={post.data.title}
+			formats={["avif", "webp"]}
+		/>
 	</div>
 	<header>
 		<h1>{post.data.title}</h1>
@@ -30,7 +39,7 @@ export async function getStaticPaths() {
 		<ul class="tags">
 			{post.data.tags.map((tag) => (
 				<li>
-					<a href={`/posts/${tag}`}>{tag}</a>
+					<a href={`/tag/${tag}`}>{tag}</a>
 				</li>
 			))}
 		</ul>

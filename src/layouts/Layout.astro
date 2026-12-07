@@ -4,7 +4,6 @@ import "@/styles/main.css";
 import { formatTitle } from "@/utils/title";
 import { ClientRouter } from "astro:transitions";
 
-
 import Header from "@components/Header.astro";
 import Sidebar from "@/components/Sidebar.astro";
 import Footer from "@components/Footer.astro";
@@ -12,7 +11,7 @@ import Footer from "@components/Footer.astro";
 interface Props {
 	title: string;
 	description: string;
-	classes: Object;
+	classes?: Object;
 }
 
 const { title, description, classes } = Astro.props;
@@ -39,14 +38,14 @@ const pageTitle = formatTitle(title);
 		<meta property="og:image:height" content="630" />
 
 		<link rel="canonical" href={Astro.site} />
-		<meta property="og:url" content="https://example.com/page" />
+		<meta property="og:url" content={Astro.site} />
 
 		<meta property="og:site_name" content="Dinosaur Dance Party" />
 
 		<meta name="author" content="Shannon Hubbell" />
 		<meta name="generator" content={Astro.generator} />
-		<ClientRouter />
 
+		<ClientRouter />
 	</head>
 
 	<body class:list={["main-layout", classes]}>
