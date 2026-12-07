@@ -1,18 +1,33 @@
 ---
 // src/pages/Sidebar.astro
-
 import styles from "@/styles/Sidebar.module.css";
+import { Image } from "astro:assets";
+import BlueskyLogo from "@/assets/img/logo-bluesky.svg";
 ---
 
 <aside id="page-sidebar" class:list={styles.pageSidebar}>
     <a href="/" class={styles.sidebarLogo}>
-        <span>Dinosaur<br>Dance<br>Party</span>
+        <span>
+            Dinosaur
+            <br />
+            Dance
+            <br />
+            Party
+        </span>
     </a>
     <div class={styles.byline}>
-        <address class="byline">By <a href="/shannon">Shannon Hubbell</a></address>
+        <address class="byline">
+            By <a href="/shannon">Shannon Hubbell</a>
+        </address>
     </div>
 
     <div class={styles.more}>
+        <ul>
+            <li>
+                <a href="https://bsky.app/profile/dinosaurdanceparty.bsky.social">
+                    <Image src={BlueskyLogo} alt="Bluesky" width={50} />
+                </a>
+            </li>
+        </ul>
     </div>
-
 </aside>

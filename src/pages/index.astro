@@ -6,8 +6,13 @@ import "@/styles/home.css";
 const title = "Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
 const classes = ["page", "home"];
+const now = new Date();
 
-const recentPosts = (await getCollection("blog"))
+const recentPosts = (
+	await getCollection("blog", ({ data }) => {
+		return data.pubDate < now;
+	})
+)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 5);
 ---
@@ -25,9 +30,7 @@ const recentPosts = (await getCollection("blog"))
 				>
 					<article class="classes">
 						<h2>{post.data.title}</h2>
-						<p>
-							{post.data.description}
-						</p>
+						<p>{post.data.description}</p>
 					</article>
 				</a>
 			</li>

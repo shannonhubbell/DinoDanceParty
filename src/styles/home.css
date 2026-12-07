@@ -7,9 +7,12 @@ ul.recent-posts {
     gap: 1rem;
 
     li {
+        border-radius: var(--border-radius);
+        border: 1px solid #FFF;
+        overflow: hidden;
+        aspect-ratio: 6 / 4;
+
         a {
-            border: 1px solid #FFF;
-            border-radius: var(--border-radius);
             overflow: hidden;
             display: block;
             color: #FFF;
@@ -20,20 +23,33 @@ ul.recent-posts {
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
             article {
-                margin: 5rem 0 0 0;
                 background-color: rgba(0, 0, 0, .75);
                 padding: 1rem;
                 width: 100%;
+                height: auto;
+
                 h2 {
-                    font-size: 1.5rem;
-                    margin:0 ;
+                    font-size: 1.25rem;
+                    margin-block: .25rem;
+                    color: var(--highlight-color);
                 }
 
                 p {
-                    font-size: 1rem;
+                    font-size: .9rem;
                     margin: 0;
                     opacity: .8;
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 2;
+                    /* Change to your desired number of lines */
+                    overflow: hidden;
+                    line-clamp: 2; 
                 }
             }
 
@@ -45,14 +61,18 @@ ul.recent-posts {
 
         &:first-child {
             grid-column: 1 / -1;
+            aspect-ratio: 16 / 9;
+
             a {
                 aspect-ratio: 16 / 9;
             }
+
             article {
                 margin: 0;
                 position: absolute;
                 bottom: 0;
             }
+
             h2 {
                 font-size: 2rem;
             }
