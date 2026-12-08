@@ -2,6 +2,9 @@
 
 .page-header {
     padding: 1rem 0;
+    @media screen and (max-width: 950px) {
+        display: block;
+    }
 }
 
 .logo-text {
@@ -17,6 +20,9 @@
         color: rgba(255, 255, 255, 1);
         opacity: 0;
         transition: all .5s;
+         @media screen and (max-width: 950px) {
+            opacity: 1;
+         }
     }
 
     &:hover {
