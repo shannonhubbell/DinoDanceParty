@@ -1,0 +1,35 @@
+.link-list {
+    margin-block: 1rem;
+    padding-block: 1rem;
+    border-block-start: 1px solid #333;
+
+    h2 {
+        margin-block-end: .5rem;
+    }
+
+    ul {
+        list-style: none;
+
+        li {
+            padding-block: .5rem;
+
+            h3 {
+                font-family: var(--copy-font);
+                font-size: 1rem;
+                font-weight: 500;
+                a {
+                    text-decoration: none;
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            p {
+                font-size: .9rem;
+                font-weight: 500;
+                color: #999;
+            }
+        }
+    }
+}

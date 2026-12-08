@@ -1,0 +1,101 @@
+ul.recent-posts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    @media screen and (max-width: 950px) {
+        grid-template-columns: 100%;
+    }
+
+    gap: 1rem;
+
+    li {
+        border-radius: var(--border-radius);
+        border: 1px solid #FFF;
+        overflow: hidden;
+        aspect-ratio: 6 / 4;
+
+        @media screen and (max-width: 950px) {
+            aspect-ratio: auto;
+        }
+
+        a {
+            overflow: hidden;
+            display: block;
+            color: #FFF;
+            text-decoration: none;
+            transition: 1s;
+            will-change: transform;
+            backface-visibility: hidden;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            article {
+                background-color: rgba(0, 0, 0, .75);
+                padding: 1rem;
+                width: 100%;
+                height: auto;
+
+                h2 {
+                    font-size: 1.25rem;
+                    margin-block: .25rem;
+                    color: var(--highlight-color);
+                }
+
+                p {
+                    font-size: .9rem;
+                    margin: 0;
+                    opacity: .8;
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 2;
+                    /* Change to your desired number of lines */
+                    overflow: hidden;
+                    line-clamp: 2;
+                }
+            }
+
+            &:hover {
+                box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, .5);
+                transform: scale(1.005);
+            }
+        }
+
+        &:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 9;
+
+            a {
+                aspect-ratio: 16 / 9;
+            }
+
+            
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            @media screen and (max-width: 950px) {
+                aspect-ratio: auto;
+                grid-column: 100%;
+
+                a {
+                    aspect-ratio: auto;
+                }
+            }
+        }
+
+        &:last-child {
+            a {
+                border-color: var(--highlight-color);
+                height: 100%;
+                padding: 1rem;
+            }
+        }
+    }
+}

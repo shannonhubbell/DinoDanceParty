@@ -1,0 +1,39 @@
+---
+// src/pages/Sidebar.astro
+import styles from "@/styles/LinkList.module.css";
+import { getCollection } from "astro:content";
+const now = new Date();
+interface Props {
+    title: string;
+    tag?: string;
+    count?: number;
+}
+const { title, tag, count } = Astro.props;
+
+const postCount = count ? count : 5;
+
+const posts = (
+    await getCollection("blog", ({ data }) => {
+        return data.pubDate < now && (!tag || data.tags?.includes(tag));
+    })
+)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .slice(0, postCount);
+---
+
+<div class={styles.linkList}>
+    <h2>{title}</h2>
+    <ul>
+        {posts.map((post) => (
+        <li>
+            <h3>
+                <a href={`/posts/${post.id}`}>{post.data.title}</a>
+            </h3>
+            <p>
+                {post.data.description}
+            </p>
+        </li>
+        ))}
+       
+    </ul>
+</div>

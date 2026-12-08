@@ -1,0 +1,59 @@
+.post-content {
+  /* 1. Sizing & Measure */
+  max-width: 68ch;
+  margin-inline: auto;
+
+  /* 2. Typography & Rhythm */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(1.0625rem, 1vw + 0.85rem, 1.2rem); /* ~17px–19px fluidly */
+  line-height: 1.7;
+  color: var(--copy-color);
+}
+
+/* 3. Vertical Spacing (Flow) */
+.post-content > * + * {
+  margin-top: 1.25em;
+}
+
+.post-content :is(h1, h2, h3, h4) {
+  margin-top: 2rem;
+  margin-bottom: 0.5em;
+  line-height: 1.25;
+  color: var(--highlight-color);
+  text-wrap: balance; /* Prevents awkward single-word orphans on headings */
+}
+
+.post-content p {
+  text-wrap: pretty; /* Improves line rag and avoids orphans */
+}
+
+/* 4. Links & Lists */
+.post-content a {
+  color: var(--highlight-color);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.post-content :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.post-content li + li {
+  margin-top: 0.4em;
+}
+
+/* 5. Blockquotes & Code */
+.post-content blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid #d1d5db;
+  font-style: italic;
+  color: #4b5563;
+}
+
+.post-content :not(pre) > code {
+  font-size: 0.875em;
+  background: #f3f4f6;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}

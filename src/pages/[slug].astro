@@ -1,0 +1,50 @@
+---
+// src/pages/posts/index.astro
+import "@/styles/posts.css";
+import { getCollection, render } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
+const title = "Posts | Dinosaur Dance Party";
+const description = "An adventure several months in the making.";
+const classes = ["page", "posts", "post"];
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+export async function getStaticPaths() {
+	const blog = await getCollection("blog");
+	return blog.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+---
+
+<Layout
+	title={post.data.title}
+	description={post.data.description}
+	classes={classes}
+>
+	<div class="banner">
+		<Picture
+			src={post.data.thumbnail}
+			alt={post.data.title}
+			formats={["avif", "webp"]}
+		/>
+	</div>
+	<header>
+		<h1>{post.data.title}</h1>
+		<p>{post.data.description}</p>
+		<ul class="tags">
+			{post.data.tags.map((tag) => (
+				<li>
+					<a href={`/tag/${tag}`}>{tag}</a>
+				</li>
+			))}
+		</ul>
+	</header>
+	<article class="post-content">
+		<Content />
+	</article>
+</Layout>

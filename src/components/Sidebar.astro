@@ -1,0 +1,48 @@
+---
+// src/pages/Sidebar.astro
+import styles from "@/styles/Sidebar.module.css";
+import LinkList from "@components/LinkList.astro";
+import { Image } from "astro:assets";
+import BlueskyLogo from "@/assets/img/logo-bluesky.svg";
+import FacebookLogo from "@/assets/img/logo-facebook.svg";
+import InstagramLogo from "@/assets/img/logo-instagram.svg";
+---
+
+<aside id="page-sidebar" class:list={styles.pageSidebar}>
+    <a href="/" class={styles.sidebarLogo}>
+        <span>
+            Dinosaur
+            <br />
+            Dance
+            <br />
+            Party
+        </span>
+    </a>
+    <div class={styles.byline}>
+        <address class="byline">
+            By <a href="/shannon">Shannon Hubbell</a>
+        </address>
+    </div>
+
+    <div class={styles.more}>
+        <ul class={styles.social}>
+            <li>
+                <a href="https://bsky.app/profile/dinosaurdanceparty.bsky.social">
+                    <Image src={BlueskyLogo} alt="Bluesky" height={30} />
+                </a>
+            </li>
+            <li>
+                <a href="https://www.example.com">
+                    <Image src={FacebookLogo} alt="Facebook" height={30} />
+                </a>
+            </li>
+            <li>
+                <a href="https://www.example.com">
+                    <Image src={InstagramLogo} alt="Instagram" height={30} />
+                </a>
+            </li>
+        </ul>
+        <LinkList title="Featured" tag="featured" count={5} />
+        <LinkList title="Recent" count={5} />
+    </div>
+</aside>

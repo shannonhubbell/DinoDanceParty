@@ -1,13 +1,43 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import "@/styles/coming-soon.css";
+// src/pages/index.astro
+import { getCollection } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import "@/styles/home.css";
 const title = "Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
+const classes = ["page", "home"];
+const now = new Date();
+
+const recentPosts = (
+	await getCollection("blog", ({ data }) => {
+		return data.pubDate < now;
+	})
+)
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 6);
 ---
 
-<Layout title={title}>
-	<div id="coming-soon">
-		<h1>{title}</h1>
-		<h2>{description}</h2>
-	</div>
+<Layout title={title} description={description} classes={classes}>
+	<ul class="recent-posts">
+		{recentPosts.map((post) => (
+			<li>
+				<a
+					href={`/posts/${post.id}`}
+					class:list={post.data.tags}
+					style={{
+						backgroundImage: `url(${post.data.thumbnail?.src})`,
+					}}
+				>
+					<article class="classes">
+						<h2>{post.data.title}</h2>
+						<p>{post.data.description}</p>
+					</article>
+				</a>
+			</li>
+		))}
+
+		<li class="read-more">
+			<a href="/posts">Read more...</a>
+		</li>
+	</ul>
 </Layout>

@@ -1,0 +1,25 @@
+---
+layout: "@/layouts/Layout.astro"
+hero: "@/assets/img/shannon.png"
+title: Shannon Hubbell
+classes:
+ - shannon
+ - page
+---
+
+import { Picture } from "astro:assets";
+import Shannon from "@/assets/img/shannon.png";
+
+<article class="post-content">
+
+<Picture src={Shannon} width={1920} height={1080} class:list={["shannon banner"]} alt="A very handsome man, and a human next to an inflatable Santa T. rex" formats={["avif", "webp"]} />
+
+# Hello!
+
+I build stuff for the internet, I write, and I am more enthusiastic about paleontology than a non-paleontologist adult should be. I hail from the beautiful town of New Orleans, Louisiana and now live in the beautiful town of Oakland, California.
+
+
+
+
+
+</article>

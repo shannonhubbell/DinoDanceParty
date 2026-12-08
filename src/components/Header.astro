@@ -1,0 +1,14 @@
+---
+// src/pages/Header.astro
+import styles from "@/styles/Header.module.css";
+const { name, slogan } = Astro.props;
+---
+
+<header class:list={["wrapper", styles.pageHeader]}>
+    <div class="logo">
+        <a class={styles.logoText} href="/">DDP<span> : Dinosaur Dance Party</span></a>
+    </div>
+    <div class={styles.slogan}>
+        <q>An adventure several months in the making.</q>
+    </div>
+</header>
