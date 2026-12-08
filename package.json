@@ -20,5 +20,11 @@
   },
   "devDependencies": {
     "wrangler": "^4.171.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261201.1": true,
+    "workerd@1.20261203.1": true,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
   }
 }
