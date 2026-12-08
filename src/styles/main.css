@@ -24,8 +24,7 @@ body {
     font-weight: 400;
     background-color: var(--background-color);
     color: var(--copy-color);
-    font-size: 16px;
-    padding-inline: 3rem;
+    padding-inline: 1rem;
     font-optical-sizing: auto;
     text-wrap: pretty;
 }
@@ -52,8 +51,20 @@ a {
 }
 
 .wrapper.content {
+    display: grid;
+    grid-template-columns: 1fr 38.2%;
     gap: 1.5rem;
+    @media screen and (max-width: 950px) {
+        grid-template-columns: 100%;
+    }
+    /* gap: 1.5rem;
     main {
         flex: 1.618; 
-    }
+    } */
+}
+
+img.banner {
+    width: 100%;
+    border: 1px solid var(--highlight-color);
+    border-radius: var(--border-radius);
 }

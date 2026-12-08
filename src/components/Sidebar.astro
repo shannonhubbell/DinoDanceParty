@@ -1,6 +1,7 @@
 ---
 // src/pages/Sidebar.astro
 import styles from "@/styles/Sidebar.module.css";
+import LinkList from "@components/LinkList.astro";
 import { Image } from "astro:assets";
 import BlueskyLogo from "@/assets/img/logo-bluesky.svg";
 import FacebookLogo from "@/assets/img/logo-facebook.svg";
@@ -41,5 +42,7 @@ import InstagramLogo from "@/assets/img/logo-instagram.svg";
                 </a>
             </li>
         </ul>
+        <LinkList title="Featured" tag="featured" count={5} />
+        <LinkList title="Recent" count={5} />
     </div>
 </aside>

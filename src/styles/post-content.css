@@ -2,7 +2,6 @@
   /* 1. Sizing & Measure */
   max-width: 68ch;
   margin-inline: auto;
-  padding-inline: 1.25rem;
 
   /* 2. Typography & Rhythm */
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -17,7 +16,7 @@
 }
 
 .post-content :is(h1, h2, h3, h4) {
-  margin-top: 2em;
+  margin-top: 2rem;
   margin-bottom: 0.5em;
   line-height: 1.25;
   color: var(--highlight-color);

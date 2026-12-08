@@ -3,6 +3,9 @@ ul.recent-posts {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
 
+    @media screen and (max-width: 950px) {
+        grid-template-columns: 100%;
+    }
 
     gap: 1rem;
 
@@ -11,6 +14,10 @@ ul.recent-posts {
         border: 1px solid #FFF;
         overflow: hidden;
         aspect-ratio: 6 / 4;
+
+        @media screen and (max-width: 950px) {
+            aspect-ratio: auto;
+        }
 
         a {
             overflow: hidden;
@@ -49,7 +56,7 @@ ul.recent-posts {
                     -webkit-line-clamp: 2;
                     /* Change to your desired number of lines */
                     overflow: hidden;
-                    line-clamp: 2; 
+                    line-clamp: 2;
                 }
             }
 
@@ -67,14 +74,19 @@ ul.recent-posts {
                 aspect-ratio: 16 / 9;
             }
 
-            article {
-                margin: 0;
-                position: absolute;
-                bottom: 0;
-            }
+            
 
             h2 {
                 font-size: 2rem;
+            }
+
+            @media screen and (max-width: 950px) {
+                aspect-ratio: auto;
+                grid-column: 100%;
+
+                a {
+                    aspect-ratio: auto;
+                }
             }
         }
 
