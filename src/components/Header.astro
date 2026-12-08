@@ -1,7 +1,14 @@
 ---
 // src/pages/Header.astro
 import styles from "@/styles/Header.module.css";
+import Slogan from "./Slogan";
 const { name, slogan } = Astro.props;
+
+const slogans = [
+    'An adventure 65 million years in the making.',
+    'Hold on to your butts.',
+    'Ooh ahh. That’s how it always starts.'
+]
 ---
 
 <header class:list={["wrapper", styles.pageHeader]}>
@@ -9,6 +16,6 @@ const { name, slogan } = Astro.props;
         <a class={styles.logoText} href="/">DDP<span> : Dinosaur Dance Party</span></a>
     </div>
     <div class={styles.slogan}>
-        <q>An adventure several months in the making.</q>
+        <Slogan client:load slogans={slogans} />
     </div>
 </header>
