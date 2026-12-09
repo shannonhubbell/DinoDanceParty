@@ -48,7 +48,7 @@
   padding-left: 1.25rem;
   border-left: 3px solid #d1d5db;
   font-style: italic;
-  color: #4b5563;
+  color: #999;
 }
 
 .post-content :not(pre) > code {

@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from 'astro/types';
+import { Picture } from 'astro:assets';
+
+type Props = ComponentProps<typeof Picture> & {
+  caption?: string;
+};
+
+const { caption, ...pictureProps } = Astro.props;
+---
+
+<figure>
+  <Picture {...pictureProps} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
