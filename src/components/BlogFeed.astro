@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+interface Props {
+	posts: CollectionEntry<"blog">[];
+	currentPage: number;
+	totalPages: number;
+}
+const { posts, currentPage, totalPages } = Astro.props;
+const pageHref = (page: number) => (page === 1 ? "/posts/" : `/posts/${page}/`);
+
+import styles from "@/styles/BlogFeed.module.css";
+---
+
+<section class={styles.blogFeed}>
+	<ul class={styles.postsList}>
+		{posts.map((post) => (
+			<li>
+				<a href={`/posts/${post.id}/`}>
+					<article>
+						<div
+							class={styles.thumb}
+							style={{
+								backgroundImage: `url(${post.data.thumbnail?.src})`,
+							}}
+						></div>
+						<div class={styles.copy}>
+							<h2>{post.data.title}</h2>
+							<p>{post.data.description}</p>
+							<p class={styles.date}>
+								<FormattedDate date={post.data.pubDate} />
+							</p>
+						</div>
+					</article>
+				</a>
+			</li>
+		))}
+	</ul>
+	{totalPages > 1 && (
+		<nav aria-label="Blog pages">
+			{currentPage > 1 && (
+				<a href={pageHref(currentPage - 1)}>Previous</a>
+			)}
+			<span>
+				Page {currentPage} of {totalPages}
+			</span>
+			{currentPage < totalPages && (
+				<a href={pageHref(currentPage + 1)}>Next</a>
+			)}
+		</nav>
+	)}
+</section>

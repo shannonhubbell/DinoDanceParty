@@ -1,22 +1,30 @@
 ---
 // src/pages/posts/index.astro
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
+import BlogFeed from "@components/BlogFeed.astro";
 import "@/styles/home.css";
+import { POSTS_PER_PAGE } from "@/consts";
 const title = "Posts | Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
-const classes = ["page", "posts"];
+const classes = ["page", "posts", "archive"];
+const now = new Date();
 
-export async function getStaticPaths() {
-    const news = await getCollection("blog");
-    return news.map((post) => ({
-        params: { slug: post.id },
-        props: { post },
-    }));
-}
+
+const posts = (
+    await getCollection("blog", ({ data }) => {
+        return data.pubDate < now;
+    })
+)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+    const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+
 
 ---
 
 <Layout title={title} description={description} classes={classes}>
-	
+
+<BlogFeed posts={posts.slice(0, POSTS_PER_PAGE)} currentPage={1} totalPages={totalPages} />
+
 </Layout>
