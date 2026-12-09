@@ -10,10 +10,10 @@ body.post {
             justify-content: center;
             align-items: center;
             margin-bottom: 1rem;
+
             img {
-                min-width: 100%;
-                min-height: 100%;
-                position: relative;
+
+                object-fit: cover;
             }
         }
 
@@ -39,6 +39,7 @@ body.post {
                 gap: .25rem;
                 margin: .5rem 0;
                 flex-wrap: wrap;
+
                 li {
                     a {
                         font-size: .8rem;
@@ -49,6 +50,7 @@ body.post {
                         border-radius: 4px;
                         text-decoration: none;
                         opacity: .4;
+
                         &:hover {
                             opacity: 1;
                         }

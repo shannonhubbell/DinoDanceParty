@@ -1,0 +1,54 @@
+.blog-feed {
+    ul.posts-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            a {
+                text-decoration: none;
+                color: #FFF;
+
+                article {
+                    display: grid;
+                    grid-template-columns: 6rem 1fr;
+                    gap: 1.5rem;
+                    margin-block-end: 2rem;
+                    .thumb {
+                        min-height: 6rem;
+                        background-repeat: no-repeat;
+                        background-size: cover;
+                        background-position: center;
+                        border: 1px solid var(--highlight-color);
+                        border-radius: var(--border-radius);
+                    }
+
+                    .copy {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+
+                        h2 {
+                            color: var(--highlight-color);
+                            text-decoration: underline;
+                        }
+
+                        p {
+                            display: -webkit-box;
+                            -webkit-box-orient: vertical;
+                            -webkit-line-clamp: 2;
+                            /* Change to your desired number of lines */
+                            overflow: hidden;
+                            line-clamp: 2;
+                        }
+
+                        .date {
+                            opacity: .5;
+                            font-size: .8rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

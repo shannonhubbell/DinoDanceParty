@@ -30,6 +30,8 @@ export async function getStaticPaths() {
 		<Picture
 			src={post.data.thumbnail}
 			alt={post.data.title}
+			width={1920}
+			height={1080}
 			formats={["avif", "webp"]}
 		/>
 	</div>
