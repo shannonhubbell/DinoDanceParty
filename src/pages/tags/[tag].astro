@@ -1,0 +1,48 @@
+---
+// src/pages/tags/[tag].astro
+import { getCollection } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import "@/styles/home.css";
+const title = "Tags | Dinosaur Dance Party";
+const description = "{`Posts tagged with #${tag}`}";
+const classes = ["page", "posts", "archive"];
+const now = new Date();
+export async function getStaticPaths() {
+    const allPosts = await getCollection("blog");
+
+    // Extract unique tags from frontmatter
+    const uniqueTags = [
+        ...new Set(allPosts.flatMap((post) => post.data.tags || [])),
+    ];
+
+    return uniqueTags.map((tag) => {
+        const filteredPosts = allPosts.filter((post) =>
+            post.data.tags?.includes(tag),
+        );
+        return {
+            params: { tag },
+            props: { posts: filteredPosts },
+        };
+    });
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<Layout
+    title={`Posts tagged with #${tag}`}
+    description={description}
+    classes={classes}
+>
+    <div class="post-content">
+        <h1>Posts tagged with #{tag}</h1>
+        <ul>
+            {posts.map((post) => (
+                <li>
+                    <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</Layout>
