@@ -10,7 +10,15 @@ body.post {
             justify-content: center;
             align-items: center;
             margin-bottom: 1rem;
-
+            figcaption {
+                position: absolute;
+                background: rgba(0,0,0, .6);
+                bottom: 0;
+                right: 0;
+                padding: .5rem;
+                font-size: .7rem;
+                max-width: 100%;
+            }
             img {
 
                 object-fit: cover;

@@ -12,6 +12,7 @@ const blog = defineCollection({
         pubDate: z.iso.datetime({ offset: true }).transform((value) => new Date(value)),
         tags: z.array(z.string()).default([]),
         thumbnail: image(),
+        thumbnailCaption: z.string().optional()
     }),
 });
 
