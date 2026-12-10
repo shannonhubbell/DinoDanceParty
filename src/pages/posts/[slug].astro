@@ -27,27 +27,49 @@ export async function getStaticPaths() {
 	description={post.data.description}
 	classes={classes}
 >
-	<div class="banner">
-		<Picture
-			src={post.data.thumbnail}
-			alt={post.data.title}
-			width={1920}
-			height={1080}
-			formats={["avif", "webp"]}
-		/>
-	</div>
-	<header>
-		<h1>{post.data.title}</h1>
-		<p>{post.data.description}</p>
-		<ul class="tags">
-			{post.data.tags.map((tag) => (
-				<li>
-					<a href={`/tag/${tag}`}>{tag}</a>
-				</li>
-			))}
-		</ul>
-	</header>
-	<article class="post-content">
-		<Content />
+	<article>
+		<div class="banner">
+			<Picture
+				src={post.data.thumbnail}
+				alt={post.data.title}
+				width={1920}
+				height={1080}
+				formats={["avif", "webp"]}
+			/>
+		</div>
+		<header>
+			<h1>{post.data.title}</h1>
+			<p>{post.data.description}</p>
+			<ul class="tags">
+				{post.data.tags.map((tag) => (
+					<li>
+						<a href={`/tag/${tag}`}>{tag}</a>
+					</li>
+				))}
+			</ul>
+		</header>
+		<div class="post-content">
+			<Content />
+			<footer>
+				<AuthorBio />
+			</footer>
+			<script
+				src="https://giscus.app/client.js"
+				data-repo="shannonhubbell/DinoDanceParty"
+				data-repo-id="R_kgDOWHedrg"
+				data-category="Announcements"
+				data-category-id="DIC_kwDOWHedrs4DNGe4"
+				data-mapping="pathname"
+				data-strict="0"
+				data-reactions-enabled="1"
+				data-emit-metadata="0"
+				data-input-position="top"
+				data-theme="dark"
+				data-lang="en"
+				data-loading="lazy"
+				crossorigin="anonymous"
+				async
+			></script>
+		</div>
 	</article>
 </Layout>

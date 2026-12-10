@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { CollectionEntry, Render } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
 interface Props {
 	posts: CollectionEntry<"blog">[];
@@ -37,15 +37,27 @@ import styles from "@/styles/BlogFeed.module.css";
 		))}
 	</ul>
 	{totalPages > 1 && (
-		<nav aria-label="Blog pages">
-			{currentPage > 1 && (
-				<a href={pageHref(currentPage - 1)}>Previous</a>
+		<nav class={styles.pagination} aria-label="Blog pages">
+			{currentPage > 1 ? (
+				<a
+					class={styles.paginationLink}
+					href={pageHref(currentPage - 1)}
+				>
+					← Previous
+				</a>
+			) : (
+				<div></div>
 			)}
-			<span>
+			<span class={styles.paginationStatus}>
 				Page {currentPage} of {totalPages}
 			</span>
 			{currentPage < totalPages && (
-				<a href={pageHref(currentPage + 1)}>Next</a>
+				<a
+					class={styles.paginationLink}
+					href={pageHref(currentPage + 1)}
+				>
+					Next →
+				</a>
 			)}
 		</nav>
 	)}
