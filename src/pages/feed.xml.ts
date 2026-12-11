@@ -1,7 +1,9 @@
-import rss from '@astrojs/rss';
+import rss, { pagesGlobToRssItems } from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import type { APIRoute } from 'astro';
 
-export async function GET(context) {
+
+export const GET: APIRoute = async (context) => {
   const blog = await getCollection('blog');
   return rss({
     title: 'Dinosaur Dance Party',
@@ -13,7 +15,8 @@ export async function GET(context) {
       description: post.data.description,
       // Compute RSS link from post `id`
       // This example assumes all posts are rendered as `/blog/[id]` routes
-      link: `/blog/${post.id}/`,
+      link: `/posts/${post.id}/`,
     })),
+
   });
 }
