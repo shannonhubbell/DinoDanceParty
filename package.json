@@ -19,6 +19,7 @@
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.4.14",
     "astro-embed": "^0.14.0",
+    "astro-og-canvas": "^0.13.3",
     "preact": "^11.3.0"
   },
   "devDependencies": {
