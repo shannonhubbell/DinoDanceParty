@@ -4,11 +4,7 @@ import "@/styles/posts.css";
 import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import AuthorBio from "@components/AuthorBio.astro";
-import { Image } from "astro:assets";
-import { Picture } from "astro:assets";
 import CaptionedPicture from "@components/CaptionedPicture.astro";
-const title = "Posts | Dinosaur Dance Party";
-const description = "An adventure several months in the making.";
 const classes = ["page", "posts", "post"];
 
 const { post } = Astro.props;
@@ -27,6 +23,7 @@ export async function getStaticPaths() {
 	title={post.data.title}
 	description={post.data.description}
 	classes={classes}
+	ogImage={`/og/${post.id}.png`}
 >
 	<article>
 		<div class="banner">

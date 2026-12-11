@@ -12,9 +12,10 @@ interface Props {
 	title: string;
 	description: string;
 	classes?: Object;
+	ogImage?: string;
 }
 
-const { title, description, classes } = Astro.props;
+const { title, description, classes, ogImage } = Astro.props;
 const pageTitle = formatTitle(title);
 ---
 
@@ -31,7 +32,7 @@ const pageTitle = formatTitle(title);
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-		<meta property="og:image" content="/embed-image.webp" />
+		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:alt" content="A picture of something." />
 		<meta property="og:image:type" content="image/webp" />
 		<meta property="og:image:width" content="1200" />
