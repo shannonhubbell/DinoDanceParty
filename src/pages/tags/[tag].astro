@@ -3,8 +3,6 @@
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import "@/styles/home.css";
-const title = "Tags | Dinosaur Dance Party";
-const description = "{`Posts tagged with #${tag}`}";
 const classes = ["page", "posts", "archive"];
 const now = new Date();
 export async function getStaticPaths() {
@@ -28,6 +26,8 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { posts } = Astro.props;
+const description = "Posts tagged with #" + tag + "| Dinosaur Dance Party";
+
 ---
 
 <Layout

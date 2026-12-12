@@ -43,7 +43,7 @@ export async function getStaticPaths() {
 			<ul class="tags">
 				{post.data.tags.map((tag) => (
 					<li>
-						<a href={`/tags/${tag}`}>{tag}</a>
+						<a href={`/tags/${tag}`}>#{tag}</a>
 					</li>
 				))}
 			</ul>
