@@ -68,3 +68,7 @@ img.banner {
     border: 1px solid var(--highlight-color);
     border-radius: var(--border-radius);
 }
+
+figure figcaption {
+    font-size: .8rem;
+}
