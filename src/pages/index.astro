@@ -2,6 +2,7 @@
 // src/pages/index.astro
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
+import FormattedDate from "@components/FormattedDate.astro";
 import "@/styles/home.css";
 const title = "Dinosaur Dance Party";
 const description = "An adventure several months in the making.";
@@ -28,6 +29,9 @@ const recentPosts = (
 						backgroundImage: `url(${post.data.thumbnail?.src})`,
 					}}
 				>
+					<div class="date">
+						<FormattedDate date={post.data.pubDate} />
+					</div>
 					<article class="classes">
 						<h2>{post.data.title}</h2>
 						<p>{post.data.description}</p>

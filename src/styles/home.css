@@ -15,11 +15,13 @@ ul.recent-posts {
         aspect-ratio: 6 / 4;
         border: 1px solid #FFF;
         transition: all .5s;
+
         &:hover {
             border: 1px solid var(--highlight-color);
             transform: scale(1.01);
 
         }
+
         @media screen and (max-width: 950px) {
             aspect-ratio: auto;
         }
@@ -38,6 +40,21 @@ ul.recent-posts {
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
+
+            .date {
+                position: absolute;
+                right: .5rem;
+                top: .5rem;
+                padding: .2rem;
+                font-size: .8rem;
+                text-transform: uppercase;
+                color: #FFF;
+                background: #000;
+
+                @media screen and (max-width: 950px) {
+                    display: none;
+                }
+            }
 
             article {
                 background-color: rgba(0, 0, 0, .75);
@@ -73,7 +90,7 @@ ul.recent-posts {
                 aspect-ratio: 16 / 9;
             }
 
-            
+
 
             h2 {
                 font-size: 2rem;

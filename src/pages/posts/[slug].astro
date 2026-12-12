@@ -5,6 +5,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import AuthorBio from "@components/AuthorBio.astro";
 import CaptionedPicture from "@components/CaptionedPicture.astro";
+import FormattedDate from "@components/FormattedDate.astro";
 const classes = ["page", "posts", "post"];
 
 const { post } = Astro.props;
@@ -46,6 +47,9 @@ export async function getStaticPaths() {
 					</li>
 				))}
 			</ul>
+			<div class="date">
+				<FormattedDate date={post.data.pubDate} />
+			</div>
 		</header>
 		<div class="post-content">
 			<Content />
