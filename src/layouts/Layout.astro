@@ -19,12 +19,23 @@ const { title, description, classes, ogImage } = Astro.props;
 const pageTitle = formatTitle(title);
 
 const ogImageFinal = ogImage ? ogImage : ogImageDefault.src;
-
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
+		<script
+			is:inline
+			async
+			src="https://www.googletagmanager.com/gtm.js?id=GTM-MQ3JBQCH"
+		></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+		</script>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="text-scale" content="scale" />
@@ -48,8 +59,6 @@ const ogImageFinal = ogImage ? ogImage : ogImageDefault.src;
 
 		<meta name="author" content="Shannon Hubbell" />
 		<meta name="generator" content={Astro.generator} />
-		
-		<meta name="robots" content="noindex">
 
 		<ClientRouter />
 	</head>
