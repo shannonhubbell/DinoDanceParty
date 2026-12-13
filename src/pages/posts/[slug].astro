@@ -59,32 +59,32 @@ export async function getStaticPaths() {
 			<div class="giscus"></div>
 		</div>
 	</article>
+
+	<script>
+		const loadGiscus = () => {
+			const container = document.querySelector(".giscus");
+			if (!container || container.hasChildNodes()) return;
+
+			const script = document.createElement("script");
+			script.src = "https://giscus.app/client.js";
+			script.dataset.repo = "shannonhubbell/DinoDanceParty";
+			script.dataset.repoId = "R_kgDOWHedrg";
+			script.dataset.category = "Announcements";
+			script.dataset.categoryId = "DIC_kwDOWHedrs4DNGe4";
+			script.dataset.mapping = "pathname";
+			script.dataset.strict = "0";
+			script.dataset.reactionsEnabled = "1";
+			script.dataset.emitMetadata = "0";
+			script.dataset.inputPosition = "top";
+			script.dataset.theme = "dark";
+			script.dataset.lang = "en";
+			script.dataset.loading = "lazy";
+			script.crossOrigin = "anonymous";
+			script.async = true;
+			container.appendChild(script);
+		};
+
+		document.addEventListener("astro:page-load", loadGiscus);
+		loadGiscus();
+	</script>
 </Layout>
-
-<script>
-	const loadGiscus = () => {
-		const container = document.querySelector(".giscus");
-		if (!container || container.hasChildNodes()) return;
-
-		const script = document.createElement("script");
-		script.src = "https://giscus.app/client.js";
-		script.dataset.repo = "shannonhubbell/DinoDanceParty";
-		script.dataset.repoId = "R_kgDOWHedrg";
-		script.dataset.category = "Announcements";
-		script.dataset.categoryId = "DIC_kwDOWHedrs4DNGe4";
-		script.dataset.mapping = "pathname";
-		script.dataset.strict = "0";
-		script.dataset.reactionsEnabled = "1";
-		script.dataset.emitMetadata = "0";
-		script.dataset.inputPosition = "top";
-		script.dataset.theme = "dark";
-		script.dataset.lang = "en";
-		script.dataset.loading = "lazy";
-		script.crossOrigin = "anonymous";
-		script.async = true;
-		container.appendChild(script);
-	};
-
-	document.addEventListener("astro:page-load", loadGiscus);
-	loadGiscus();
-</script>
