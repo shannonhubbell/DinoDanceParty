@@ -45,7 +45,7 @@ ul.recent-posts {
                 position: absolute;
                 right: .5rem;
                 top: .5rem;
-                padding: .2rem;
+                padding: .2rem .5rem;
                 font-size: .8rem;
                 text-transform: uppercase;
                 color: #FFF;
