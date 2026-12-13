@@ -1,7 +1,6 @@
 ---
 // src/pages/Header.astro
 import styles from "@/styles/Header.module.css";
-import Slogan from "./Slogan";
 const { name, slogan } = Astro.props;
 
 const slogans = [
@@ -9,6 +8,7 @@ const slogans = [
     'Hold on to your butts.',
     'Ooh ahh. That’s how it always starts.'
 ]
+const randomSlogan = slogans[Math.floor(Math.random() * slogans.length)];
 ---
 
 <header class:list={["wrapper", styles.pageHeader]}>
@@ -16,6 +16,6 @@ const slogans = [
         <a class={styles.logoText} href="/">DDP<span> : Dinosaur Dance Party</span></a>
     </div>
     <div class={styles.slogan}>
-        <Slogan client:load slogans={slogans} />
+        <q>{randomSlogan}</q>
     </div>
 </header>
