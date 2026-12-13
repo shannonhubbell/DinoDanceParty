@@ -98,8 +98,6 @@ ul.recent-posts {
 
             @media screen and (max-width: 950px) {
                 aspect-ratio: auto;
-                grid-column: 100%;
-
                 a {
                     aspect-ratio: auto;
                 }

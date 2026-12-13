@@ -20,13 +20,16 @@
     border-top-right-radius: var(--border-radius);
 }
 
-.sidebar-logo span {
+.sidebar-logo span,
+.sidebar-logo h1 {
     display: inline-block;
     background-color: rgba(0, 0, 0, .8);
     line-height: 120%;
     padding: 1rem;
     border: 1px solid #FFF;
     border-radius: var(--border-radius);
+    font-size: 3rem;
+    font-family: var(--logo-font);
 }
 
 .more {
