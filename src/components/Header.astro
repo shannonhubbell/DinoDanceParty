@@ -13,9 +13,9 @@ const randomSlogan = slogans[Math.floor(Math.random() * slogans.length)];
 
 <header class:list={["wrapper", styles.pageHeader]}>
     <div class="logo">
-        <a class={styles.logoText} href="/">DDP<span> : Dinosaur Dance Party</span></a>
+        <a class={styles.logoText} href="/">DDP<span style="opacity: 0;"> : Dinosaur Dance Party</span></a>
     </div>
-    <div class={styles.slogan} style="opacity: 0;">
+    <div class={styles.slogan}>
         <q>{randomSlogan}</q>
     </div>
 </header>
