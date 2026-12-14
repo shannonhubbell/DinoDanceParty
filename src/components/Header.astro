@@ -4,16 +4,18 @@ import styles from "@/styles/Header.module.css";
 const { name, slogan } = Astro.props;
 
 const slogans = [
-    'An adventure 65 million years in the making.',
-    'Hold on to your butts.',
-    'Ooh ahh. That’s how it always starts.'
-]
+    "An adventure 65 million years in the making.",
+    "Hold on to your butts.",
+    "Ooh ahh. That’s how it always starts.",
+];
 const randomSlogan = slogans[Math.floor(Math.random() * slogans.length)];
 ---
 
 <header class:list={["wrapper", styles.pageHeader]}>
     <div class="logo">
-        <a class={styles.logoText} href="/">DDP<span style="opacity: 0;"> : Dinosaur Dance Party</span></a>
+        <a class={styles.logoText} href="/">
+            DDP<span> : Dinosaur Dance Party</span>
+        </a>
     </div>
     <div class={styles.slogan}>
         <q>{randomSlogan}</q>
