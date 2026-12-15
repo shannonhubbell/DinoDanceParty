@@ -8,7 +8,7 @@ import sharp from "sharp";
 
 const blogCollection = await getCollection("blog");
 const pages = Object.fromEntries(blogCollection.map(({ id, data }) => [id, data]));
-const thumbnailFiles = import.meta.glob("/src/assets/img/*");
+const thumbnailFiles = import.meta.glob("/src/assets/img/**/*");
 const projectRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const backgroundCache = resolve(projectRoot, "node_modules/.astro-og-canvas/backgrounds");
 
