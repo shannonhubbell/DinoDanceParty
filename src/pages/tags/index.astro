@@ -1,0 +1,38 @@
+---
+// src/pages/tags/[tag].astro
+import { getCollection } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import "@/styles/tag.css";
+const classes = ["page", "posts", "archive", "tag"];
+const now = new Date();
+
+const allPosts = await getCollection("blog");
+const uniqueTags = [
+    ...new Set(allPosts.flatMap((post) => post.data.tags || [])),
+].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+
+
+
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+const description = "Posts tagged with #" + tag + "| Dinosaur Dance Party";
+
+---
+
+<Layout
+    title={`Posts tagged with #${tag}`}
+    description={description}
+    classes={classes}
+>
+    <div class="post-content">
+        <h1>All Tags</h1>
+        <ul class="all-tags">
+            {uniqueTags.map((tag) => (
+                <li>
+                    <a href={`/tags/${tag}/`}>#{tag}</a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</Layout>

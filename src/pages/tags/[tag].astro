@@ -2,8 +2,8 @@
 // src/pages/tags/[tag].astro
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import "@/styles/home.css";
-const classes = ["page", "posts", "archive"];
+import "@/styles/tag.css";
+const classes = ["page", "posts", "archive", "tag"];
 const now = new Date();
 export async function getStaticPaths() {
     const allPosts = await getCollection("blog");
@@ -36,13 +36,14 @@ const description = "Posts tagged with #" + tag + "| Dinosaur Dance Party";
     classes={classes}
 >
     <div class="post-content">
-        <h1>Posts tagged with #{tag}</h1>
-        <ul>
+        <h1>Posts tagged with <em>#{tag}</em></h1>
+        <ul class="post-list">
             {posts.map((post) => (
                 <li>
                     <a href={`/posts/${post.id}/`}>{post.data.title}</a>
                 </li>
             ))}
         </ul>
+        <a href="/tags" class="all-tags">View All Tags</a>
     </div>
 </Layout>
