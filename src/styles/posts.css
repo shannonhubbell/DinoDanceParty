@@ -67,9 +67,6 @@ body.post {
             }
 
             .date {
-                position: absolute;
-                right: .5rem;
-                bottom: .5rem;
                 font-size: .8rem;
                 text-transform: uppercase;
                 color: #666;
