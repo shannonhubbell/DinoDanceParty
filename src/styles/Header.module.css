@@ -34,7 +34,7 @@
     align-content: center;
     width: auto;
     @media screen and (max-width: 950px) {
-        margin-inline-start: 1rem;
+        margin-inline-start: .5rem;
     }
     span {
         font-size: 1.5rem;
