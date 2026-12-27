@@ -1,0 +1,15 @@
+/* TEAM */
+Designed, developed and written by: Shannon Ellery Hubbell
+Contact: shannon.hubbell@gmail.com
+Website: https://shannonhubbell.com
+
+/* THANKS */
+Mom & Dad
+Paleontologists, science educators and advocates
+The Permian Mass Extinction for knocking synapsids back a bit and giving dinosaurs a chance
+
+/* SITE */
+Design last updated: December 2026
+Languages: HTML, CSS, Typescript, Astro, MDX, Vue
+Host: Cloudflare
+Github: https://github.com/shannonhubbell/DinoDanceParty
